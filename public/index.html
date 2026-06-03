@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ranking Swipe Viewer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="loader-screen" id="loaderScreen">
+        <div class="brand-row">
+          <div class="mark">▶</div>
+          <div>
+            <h1>Ranking Swipe Viewer</h1>
+            <p>保存ランキングの動画をスマホで縦スワイプ再生</p>
+          </div>
+        </div>
+
+        <form class="url-form" id="urlForm">
+          <label for="sourceUrl">ランキングページURL</label>
+          <div class="input-row">
+            <input
+              id="sourceUrl"
+              name="sourceUrl"
+              type="url"
+              inputmode="url"
+              placeholder="https://twihub.me/..."
+              autocomplete="url"
+              required
+            />
+            <button type="submit">開く</button>
+          </div>
+        </form>
+
+        <div class="quick-links" aria-label="対応サイト">
+          <button type="button" data-url="https://twihub.me/">twihub</button>
+          <button type="button" data-url="https://www.twidouga.net/">twidouga</button>
+          <button type="button" data-url="https://twivideo.net/">twivideo</button>
+          <button type="button" data-url="https://twiigle.com/">twiigle</button>
+          <button type="button" data-url="https://twicoco.com/">twicoco</button>
+        </div>
+
+        <p class="status" id="statusText">URLを入れて「開く」を押してください。</p>
+
+        <form class="paste-form" id="pasteForm">
+          <label for="videoUrls">動画URLを貼って開く</label>
+          <textarea
+            id="videoUrls"
+            name="videoUrls"
+            rows="4"
+            placeholder="https://video.twimg.com/...mp4"
+          ></textarea>
+          <button type="submit">貼った動画を見る</button>
+        </form>
+      </section>
+
+      <section class="viewer" id="viewer" aria-live="polite">
+        <div class="topbar">
+          <button class="circle-button" type="button" id="backButton" aria-label="URL入力に戻る">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18 9 12l6-6" />
+            </svg>
+          </button>
+          <div class="counter" id="counter">0 / 0</div>
+        </div>
+
+        <div class="feed" id="feed"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
